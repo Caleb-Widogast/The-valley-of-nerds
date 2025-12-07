@@ -11,7 +11,8 @@ import uuid
 from datetime import datetime, timezone
 import random
 import base64
-from emergentintegrations import openai_chat_completion, openai_tts
+from emergentintegrations.llm.chat import LlmChat
+from emergentintegrations.llm.openai.text_to_speech import OpenAITextToSpeech
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
