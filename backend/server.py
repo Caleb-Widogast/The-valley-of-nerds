@@ -241,14 +241,12 @@ async def generate_campaign(campaign_type: str, difficulty: str, setting: str) -
     """
     
     try:
-        response = await openai_chat_completion(
+        chat = LlmChat(
             api_key=EMERGENT_KEY,
-            model="gpt-4o",
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0.9,
-            max_tokens=800
+            session_id="campaign_gen",
+            system_message="You are a creative D&D campaign designer."
         )
-        content = response['choices'][0]['message']['content']
+        content = await chat.chat(prompt)
         # Extract JSON from response
         import json
         # Try to parse as JSON
