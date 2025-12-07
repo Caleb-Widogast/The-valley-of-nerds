@@ -277,14 +277,12 @@ async def generate_magical_item(item_type: str, rarity: str) -> InventoryItem:
     """
     
     try:
-        response = await openai_chat_completion(
+        chat = LlmChat(
             api_key=EMERGENT_KEY,
-            model="gpt-4o",
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0.95,
-            max_tokens=400
+            session_id="item_gen",
+            system_message="You are a creative D&D item designer."
         )
-        content = response['choices'][0]['message']['content']
+        content = await chat.chat(prompt)
         import json
         try:
             item_data = json.loads(content)
