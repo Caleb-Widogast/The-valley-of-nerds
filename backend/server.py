@@ -194,7 +194,7 @@ class VoiceRequest(BaseModel):
 # ===== AI SERVICE FUNCTIONS =====
 
 async def generate_dm_response(player_action: str, context: str, character_info: str) -> str:
-    """Generate DM narrative response using GPT-5.1"""
+    """Generate DM narrative response using GPT-4o"""
     system_message = f"""You are an expert Dungeon Master for D&D 5th Edition. You create immersive, 
     engaging narratives for solo players. Be descriptive, dramatic, and follow D&D 5e rules.
     
@@ -214,17 +214,13 @@ async def generate_dm_response(player_action: str, context: str, character_info:
     """
     
     try:
-        response = await openai_chat_completion(
+        chat = LlmChat(
             api_key=EMERGENT_KEY,
-            model="gpt-4o",
-            messages=[
-                {"role": "system", "content": system_message},
-                {"role": "user", "content": player_action}
-            ],
-            temperature=0.8,
-            max_tokens=500
+            session_id="dm_session",
+            system_message=system_message
         )
-        return response['choices'][0]['message']['content']
+        response = await chat.chat(player_action)
+        return response
     except Exception as e:
         logging.error(f"Error generating DM response: {e}")
         raise HTTPException(status_code=500, detail=f"AI generation failed: {str(e)}")
