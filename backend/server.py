@@ -243,12 +243,14 @@ async def generate_campaign(campaign_type: str, difficulty: str, setting: str) -
     """
     
     try:
+        from emergentintegrations.llm.chat import UserMessage
         chat = LlmChat(
             api_key=EMERGENT_KEY,
             session_id="campaign_gen",
             system_message="You are a creative D&D campaign designer."
         )
-        content = await chat.chat(prompt)
+        user_msg = UserMessage(text=prompt)
+        content = await chat.send_message(user_msg)
         # Extract JSON from response
         import json
         # Try to parse as JSON
