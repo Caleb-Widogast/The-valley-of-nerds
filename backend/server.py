@@ -214,12 +214,14 @@ async def generate_dm_response(player_action: str, context: str, character_info:
     """
     
     try:
+        from emergentintegrations.llm.chat import UserMessage
         chat = LlmChat(
             api_key=EMERGENT_KEY,
             session_id="dm_session",
             system_message=system_message
         )
-        response = await chat.chat(player_action)
+        user_msg = UserMessage(text=player_action)
+        response = await chat.send_message(user_msg)
         return response
     except Exception as e:
         logging.error(f"Error generating DM response: {e}")
