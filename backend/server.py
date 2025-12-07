@@ -308,14 +308,12 @@ async def generate_magical_item(item_type: str, rarity: str) -> InventoryItem:
 async def generate_voice_narration(text: str, voice: str = "fable") -> str:
     """Generate voice narration using OpenAI TTS"""
     try:
-        audio_data = await openai_tts(
-            api_key=EMERGENT_KEY,
+        tts = OpenAITextToSpeech(api_key=EMERGENT_KEY)
+        audio_base64 = await tts.generate_speech_base64(
             text=text,
             voice=voice,
             model="tts-1"
         )
-        # Encode to base64
-        audio_base64 = base64.b64encode(audio_data).decode('utf-8')
         return audio_base64
     except Exception as e:
         logging.error(f"Error generating voice: {e}")
