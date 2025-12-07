@@ -281,12 +281,14 @@ async def generate_magical_item(item_type: str, rarity: str) -> InventoryItem:
     """
     
     try:
+        from emergentintegrations.llm.chat import UserMessage
         chat = LlmChat(
             api_key=EMERGENT_KEY,
             session_id="item_gen",
             system_message="You are a creative D&D item designer."
         )
-        content = await chat.chat(prompt)
+        user_msg = UserMessage(text=prompt)
+        content = await chat.send_message(user_msg)
         import json
         try:
             item_data = json.loads(content)
